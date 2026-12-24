@@ -1,0 +1,20 @@
+Source: flux
+Section: admin
+Priority: optional
+Maintainer: Dario Griffo <dariogriffo@gmail.com>
+Homepage: https://fluxcd.io
+Package: flux
+Version: FLUX_VERSION-BUILD_VERSION~griffo
+Architecture: SUPPORTED_ARCHITECTURES
+Depends: ca-certificates
+Description: command-line interface for Flux CD, GitOps for Kubernetes
+ flux is the CLI of Flux CD, the CNCF project that keeps Kubernetes clusters
+ in sync with configuration stored in Git repositories, OCI artifacts and
+ Helm repositories. It bootstraps Flux onto a cluster and commits its
+ manifests to GitHub, GitLab, Gitea, Bitbucket Server or any Git server,
+ creates and inspects sources, Kustomizations, Helm releases, image
+ automation and alerts, and reconciles, suspends, resumes or diffs them on
+ demand.
+ .
+ flux talks to the cluster through your kubeconfig, like kubectl; kubectl
+ itself is not required. Bash, zsh and fish completions are included.

@@ -1,0 +1,45 @@
+flux (FULL_VERSION) stable; urgency=low
+
+  ## v2.10.2 (2026-12-10)
+
+  - The CLI prevents cyclic Kustomization tree traversal, and contains nested
+    Kustomization paths in `flux build` and `flux diff`.
+    ([#6257](https://github.com/fluxcd/flux2/pull/6257))
+    ([#6256](https://github.com/fluxcd/flux2/pull/6256))
+  - Fix a panic when diffing a SOPS Secret against a live Secret without data.
+    ([#6255](https://github.com/fluxcd/flux2/pull/6255))
+  - Bootstrap rejects CA files without certificates; plugin binaries are
+    installed atomically without following symlinks.
+    ([#6249](https://github.com/fluxcd/flux2/pull/6249))
+    ([#6248](https://github.com/fluxcd/flux2/pull/6248))
+  - `flux logs` no longer drops long log lines, and `flux push artifact`
+    allows '=' in annotation values.
+    ([#6237](https://github.com/fluxcd/flux2/pull/6237))
+    ([#6238](https://github.com/fluxcd/flux2/pull/6238))
+  - Toolkit components updated: source-controller v1.10.3 verifies OCI layer
+    digests and limits Helm download sizes, helm-controller v1.7.3,
+    kustomize-controller v1.10.3, notification-controller v1.10.2.
+    ([#6259](https://github.com/fluxcd/flux2/pull/6259))
+
+  ## v2.10.1 (2026-11-20)
+
+  - Credential caching fixes across the controllers, so ServiceAccount
+    annotation changes take effect on the next reconcile.
+  - The CLI strips credentials from the `flux push artifact` source URL,
+    rejects partial basic auth in secret commands, paginates and no longer
+    loops forever in `flux migrate`, and fixes `--team` parsing in bootstrap.
+    ([#6179](https://github.com/fluxcd/flux2/pull/6179))
+    ([#6185](https://github.com/fluxcd/flux2/pull/6185))
+    ([#6196](https://github.com/fluxcd/flux2/pull/6196))
+    ([#6205](https://github.com/fluxcd/flux2/pull/6205))
+    ([#6213](https://github.com/fluxcd/flux2/pull/6213))
+
+  ## v2.10.0 (2026-10-26)
+
+  - Feature release: SPIFFE mTLS between controllers, notification APIs
+    promoted to v1, OCIRepository as a HelmRelease chart source, image update
+    batching, new Zoom, incident.io and Mastodon providers. Built with
+    Kubernetes 1.37 and Go 1.27.
+
+  Older entries have been trimmed. The complete upstream changelog lives at
+  https://github.com/fluxcd/flux2/releases
